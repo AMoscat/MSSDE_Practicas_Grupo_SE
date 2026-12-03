@@ -86,7 +86,7 @@ void init_uart1(void)
      /* Specified pins for UART1 */
     
     /* RX RPI44 */
-    RPINR18bits.U1RXR = 0b10110;
+    RPINR18bits.U1RXR = 0b101100;
     TRISBbits.TRISB12 = 1;
     
     /* TX RP43 */
