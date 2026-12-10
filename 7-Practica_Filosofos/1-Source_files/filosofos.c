@@ -52,9 +52,6 @@
  *  - 5 semáforos binarios (uno por tenedor).
  *  - 1 semáforo "mesa" (exclusión mutua de la operación "coger tenedores").
  *  - 1 semáforo sem_print (printf no es reentrante).
- *
- *  Nota: AuK_config.h debe permitir al menos 5 tareas de usuario y
- *  7 semáforos (5 tenedores + mesa + sem_print).
  * ---------------------------------------------------------------------- */
 
 #define N_FILOSOFOS   5
@@ -94,10 +91,6 @@ void init_uart1(void)
 {
     /* Specified pins for UART1 */
 
-    /* RX RPI44 */
-    RPINR18bits.U1RXR = 0b101100;
-    TRISBbits.TRISB12 = 1;
-
     /* TX RP43 */
     RPOR4bits.RP43R = 0b000001;
     TRISBbits.TRISB11 = 0;
@@ -114,7 +107,6 @@ void init_uart1(void)
     U1MODEbits.PDSEL = 0b00;
     U1MODEbits.STSEL = 0;
 
-    U1STAbits.URXISEL = 0b00;
 
     // U1BRG = (Fcy/(16*Baud_rate) -1)
     U1BRG = 390; // (59.904Mhz / (16*9600)-1)
