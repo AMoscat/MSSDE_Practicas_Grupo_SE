@@ -1,0 +1,4 @@
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/alumno/Documents/sumador_restador/sumador_restador.srcs/sources_1/new/generador_GP.vhd" into library xil_defaultlib
+INFO: [VRFC 10-3107] analyzing entity 'generador_GP'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/alumno/Documents/sumador_restador/sumador_restador.srcs/sources_1/new/sumador_Nbits_BrentKung.vhd" into library xil_defaultlib
+INFO: [VRFC 10-3107] analyzing entity 'sumador_Nbits_BrentKung'

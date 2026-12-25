@@ -1,0 +1,16 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.1 (win64) Build 6140274 Thu May 22 00:12:29 MDT 2025
+| Date         : Fri Nov 27 18:35:23 2026
+| Host         : 4401-2 running 64-bit major release  (build 9200)
+| Command      : report_bus_skew -warn_on_violation -file unidad_logica_4bits_bus_skew_routed.rpt -pb unidad_logica_4bits_bus_skew_routed.pb -rpx unidad_logica_4bits_bus_skew_routed.rpx
+| Design       : unidad_logica_4bits
+| Device       : 7z010-clg400
+| Speed File   : -1  PRODUCTION 1.12 2019-11-22
+| Design State : Routed
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Bus Skew Report
+
+No bus skew constraints
+
