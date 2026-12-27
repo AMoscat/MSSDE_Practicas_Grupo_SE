@@ -42,16 +42,16 @@ end sumador_Nbits_BrentKung;
 
 architecture Behavioral of sumador_Nbits_BrentKung is
 component generador_GP
-    Generic (N_gp : integer := 3);  -- N = numero de bits - 1
+    Generic (N : integer := 3);  -- N = numero de bits - 1
     Port ( A : in STD_LOGIC_VECTOR (N downto 0);
            B : in STD_LOGIC_VECTOR (N downto 0);
            G : out STD_LOGIC_VECTOR (N downto 0);
            P : out STD_LOGIC_VECTOR (N downto 0));
 end component;
 component calculo_acarreo is
-    Generic (N_ac : integer := 3);  -- N = numero de bits - 1
-    Port ( G_a : in STD_LOGIC_VECTOR (N downto 0);
-           P_a : in STD_LOGIC_VECTOR (N downto 0);
+    Generic (N : integer := 3);  -- N = numero de bits - 1
+    Port ( G : in STD_LOGIC_VECTOR (N downto 0);
+           P : in STD_LOGIC_VECTOR (N downto 0);
            Cin : in STD_LOGIC;
            Cout : out STD_LOGIC_VECTOR (N downto 0));
 end component;
@@ -59,11 +59,11 @@ signal G, P, C : STD_LOGIC_VECTOR(N downto 0);
 begin
  
     Gen_GP: Generador_GP
-        generic map (N_gp => N)
+        generic map (N => N)
         port map (A => A, B => B, G => G, P => P);
     Cal_Aca: calculo_acarreo
-        generic map (N_ac => N)
-        port map (G_a => G, P_a => P, Cin => C_in, Cout => C);
+        generic map (N => N)
+        port map (G => G, P => P, Cin => C_in, Cout => C);
     process(A, B, C_in, C, P)
     begin
         S(0) <= P(0) xor C_in;
