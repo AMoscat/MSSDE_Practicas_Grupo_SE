@@ -1,7 +1,0 @@
-# compile vhdl design source files
-vhdl xil_defaultlib  \
-"../../../../project_01.srcs/sources_1/new/unidad_logica_3bits.vhd" \
-"../../../../project_01.srcs/sim_1/new/unidad_logica_4bits_tb.vhd" \
-
-# Do not sort compile order
-nosort

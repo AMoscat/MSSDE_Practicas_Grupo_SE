@@ -1,9 +1,0 @@
-# compile vhdl design source files
-vhdl xil_defaultlib  \
-"../../../../sumador_restador.srcs/sources_1/new/calculo_acarreo.vhd" \
-"../../../../sumador_restador.srcs/sources_1/new/generador_GP.vhd" \
-"../../../../sumador_restador.srcs/sources_1/new/sumador_Nbits_BrentKung.vhd" \
-"../../../../sumador_restador.srcs/sim_1/new/sumador_Nbits_BrentKung_tb.vhd" \
-
-# Do not sort compile order
-nosort

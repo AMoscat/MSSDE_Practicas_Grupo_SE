@@ -1,0 +1,15 @@
+# Vivado: archivos generados localmente
+.Xil/
+*.cache/
+*.gen/
+*.hw/
+*.ip_user_files/
+*.runs/
+*.sim/
+xsim.dir/
+*.jou
+*.log
+*.wdb
+*.str
+*.backup.*
+# Mantener en Git los proyectos .xpr, las fuentes .srcs y las ondas .wcfg.
