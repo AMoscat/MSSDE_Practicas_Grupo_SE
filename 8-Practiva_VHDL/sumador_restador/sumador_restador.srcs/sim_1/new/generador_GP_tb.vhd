@@ -1,3 +1,36 @@
+library ieee;
+use ieee.std_logic_1164.all;
+use ieee.numeric_std.all;
+
+-- Verificacion exhaustiva independiente de los ejemplos de clase.
+entity verifica_generador_GP is
+    generic(w : positive);
+end entity;
+architecture sim of verifica_generador_GP is
+    constant m : positive := 2**w;
+    subtype palabra is std_logic_vector(w-1 downto 0);
+    signal a, b, g, p : palabra := (others=>'0');
+begin
+    unidad: entity work.generador_GP generic map(w-1) port map(a,b,g,p);
+    process
+    begin
+        for i in 0 to m-1 loop
+            for j in 0 to m-1 loop
+                a <= std_logic_vector(to_unsigned(i,w));
+                b <= std_logic_vector(to_unsigned(j,w));
+                    wait for 10 ns;
+                    assert g=(a and b) and p=(a xor b)
+                        report "FALLO generador_GP bits=" & integer'image(w)
+                            & " A=" & integer'image(i) & " B=" & integer'image(j)
+                        severity failure;
+            end loop;
+        end loop;
+        report "OK generador_GP bits=" & integer'image(w);
+        wait;
+    end process;
+end architecture;
+
+
 ----------------------------------------------------------------------------------
 -- Company: 
 -- Engineer: 
@@ -48,6 +81,9 @@ signal A1, B1, G1, P1 : STD_LOGIC_VECTOR (3 downto 0);
 signal A2, B2, G2, P2 : STD_LOGIC_VECTOR (7 downto 0);
 
 begin
+    cuatro: entity work.verifica_generador_GP generic map(4);
+    ocho: entity work.verifica_generador_GP generic map(8);
+
 C1: generador_GP
     port map (A=>A1, B=>B1, G=>G1, P=>P1);
 C2: generador_GP
@@ -70,6 +106,7 @@ process begin
     A2 <= "11101110";
     B2 <= "10111011";
     wait for 10 ns;
-end process;
+    wait;
+    end process;
 
 end Behavioral;

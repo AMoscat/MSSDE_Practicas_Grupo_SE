@@ -1,3 +1,47 @@
+library ieee;
+use ieee.std_logic_1164.all;
+use ieee.numeric_std.all;
+
+-- Verificacion exhaustiva independiente de los ejemplos de clase.
+entity verifica_operaciones_logicas_Nbits is
+    generic(w : positive);
+end entity;
+architecture sim of verifica_operaciones_logicas_Nbits is
+    constant m : positive := 2**w;
+    subtype palabra is std_logic_vector(w-1 downto 0);
+    signal a, b, z : palabra := (others=>'0');
+    signal sel : std_logic_vector(1 downto 0) := "00";
+begin
+    unidad: entity work.operaciones_logicas_Nbits generic map(w-1) port map(a,b,sel,z);
+    process
+        variable esperado : palabra;
+    begin
+        for i in 0 to m-1 loop
+            for j in 0 to m-1 loop
+                a <= std_logic_vector(to_unsigned(i,w));
+                b <= std_logic_vector(to_unsigned(j,w));
+                for k in 0 to 3 loop
+                    sel <= std_logic_vector(to_unsigned(k,2));
+                    wait for 10 ns;
+                    case k is
+                        when 0 => esperado := a and b;
+                        when 1 => esperado := a or b;
+                        when 2 => esperado := a xor b;
+                        when others => esperado := not a;
+                    end case;
+                    assert z=esperado
+                        report "FALLO operaciones_logicas_Nbits bits=" & integer'image(w)
+                            & " A=" & integer'image(i) & " B=" & integer'image(j) & " sel=" & integer'image(k)
+                        severity failure;
+                end loop;
+            end loop;
+        end loop;
+        report "OK operaciones_logicas_Nbits bits=" & integer'image(w);
+        wait;
+    end process;
+end architecture;
+
+
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 
@@ -20,6 +64,8 @@ signal Sel_i : STD_LOGIC_VECTOR (1 downto 0);
 signal Z_o : STD_LOGIC_VECTOR (3 downto 0);
 
 begin
+    cuatro: entity work.verifica_operaciones_logicas_Nbits generic map(4);
+    ocho: entity work.verifica_operaciones_logicas_Nbits generic map(8);
 
 UL1 : operaciones_logicas_Nbits
     generic map (N => 3)
@@ -62,5 +108,6 @@ process begin
         report "ERROR: not 0011 should equal 1100"
         severity error;
 
-end process;
+    wait;
+    end process;
 end Behavioral;

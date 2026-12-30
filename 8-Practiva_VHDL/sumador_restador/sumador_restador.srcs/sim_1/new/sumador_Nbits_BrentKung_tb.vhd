@@ -1,3 +1,46 @@
+library ieee;
+use ieee.std_logic_1164.all;
+use ieee.numeric_std.all;
+
+-- Verificacion exhaustiva independiente de los ejemplos de clase.
+entity verifica_sumador_Nbits_BrentKung is
+    generic(w : positive);
+end entity;
+architecture sim of verifica_sumador_Nbits_BrentKung is
+    constant m : positive := 2**w;
+    subtype palabra is std_logic_vector(w-1 downto 0);
+    signal a, b : palabra := (others=>'0');
+    signal sel : std_logic_vector(1 downto 0) := "00";
+    signal s : std_logic_vector(w downto 0);
+    signal carry : std_logic;
+    function flag(valor : boolean) return std_logic is
+    begin
+        if valor then return '1'; else return '0'; end if;
+    end function;
+begin
+    unidad: entity work.sumador_Nbits_BrentKung generic map(w-1) port map(a,b,sel(0),s,carry);
+    process
+    begin
+        for i in 0 to m-1 loop
+            for j in 0 to m-1 loop
+                a <= std_logic_vector(to_unsigned(i,w));
+                b <= std_logic_vector(to_unsigned(j,w));
+                for k in 0 to 1 loop
+                    sel <= std_logic_vector(to_unsigned(k,2));
+                    wait for 10 ns;
+                    assert unsigned(s)=i+j+k and carry=flag(i+j+k>=m)
+                        report "FALLO sumador_Nbits_BrentKung bits=" & integer'image(w)
+                            & " A=" & integer'image(i) & " B=" & integer'image(j) & " sel=" & integer'image(k)
+                        severity failure;
+                end loop;
+            end loop;
+        end loop;
+        report "OK sumador_Nbits_BrentKung bits=" & integer'image(w);
+        wait;
+    end process;
+end architecture;
+
+
 ----------------------------------------------------------------------------------
 -- Company: 
 -- Engineer: 
@@ -49,6 +92,8 @@ signal C_in : STD_LOGIC;
 signal S : STD_LOGIC_VECTOR (8 downto 0);
 signal C_out : STD_LOGIC;
 begin
+    cuatro: entity work.verifica_sumador_Nbits_BrentKung generic map(4);
+    ocho: entity work.verifica_sumador_Nbits_BrentKung generic map(8);
 
 DUT: sumador_Nbits_BrentKung
     generic map (N => 7)
@@ -107,6 +152,7 @@ DUT: sumador_Nbits_BrentKung
         assert C_out = '1'
             report "ERROR TEST 5: Carry output should be 1"
             severity error;
+        wait;
     end process;
 
 end Behavioral;

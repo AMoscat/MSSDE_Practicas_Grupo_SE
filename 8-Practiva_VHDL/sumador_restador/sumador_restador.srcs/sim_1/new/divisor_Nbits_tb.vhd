@@ -1,3 +1,43 @@
+library ieee;
+use ieee.std_logic_1164.all;
+use ieee.numeric_std.all;
+
+-- Verificacion exhaustiva independiente de los ejemplos de clase.
+entity verifica_divisor_Nbits is
+    generic(w : positive);
+end entity;
+architecture sim of verifica_divisor_Nbits is
+    constant m : positive := 2**w;
+    subtype palabra is std_logic_vector(w-1 downto 0);
+    signal a, b, q, r : palabra := (others=>'0');
+begin
+    unidad: entity work.divisor_Nbits generic map(w-1) port map(a,b,q,r);
+    process
+        variable d, resto : natural;
+    begin
+        for i in 0 to m-1 loop
+            for j in 0 to m-1 loop
+                a <= std_logic_vector(to_unsigned(i,w));
+                b <= std_logic_vector(to_unsigned(j,w));
+                    wait for 10 ns;
+                    d := 0;
+                    resto := 0;
+                    if j>0 then
+                        d := i/j;
+                        resto := i mod j;
+                    end if;
+                    assert unsigned(q)=d and unsigned(r)=resto
+                        report "FALLO divisor_Nbits bits=" & integer'image(w)
+                            & " A=" & integer'image(i) & " B=" & integer'image(j)
+                        severity failure;
+            end loop;
+        end loop;
+        report "OK divisor_Nbits bits=" & integer'image(w);
+        wait;
+    end process;
+end architecture;
+
+
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 use IEEE.NUMERIC_STD.ALL;
@@ -16,6 +56,9 @@ end component;
 signal A, B, Q, R : STD_LOGIC_VECTOR (10 downto 0);
 
 begin
+    cuatro: entity work.verifica_divisor_Nbits generic map(4);
+    ocho: entity work.verifica_divisor_Nbits generic map(8);
+
 DUT: divisor_Nbits
     generic map (N => 10)
     port map (A=>A, B=>B, Q=>Q, R=>R);
@@ -156,5 +199,6 @@ DUT: divisor_Nbits
             report "ERROR TEST 15"
             severity error;
 
+        wait;
     end process;
 end Behavioral;

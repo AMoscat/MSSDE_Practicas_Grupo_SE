@@ -1,3 +1,55 @@
+library ieee;
+use ieee.std_logic_1164.all;
+use ieee.numeric_std.all;
+
+-- Verificacion exhaustiva independiente de los ejemplos de clase.
+entity verifica_sumador_restador_Nbits_overflow is
+    generic(w : positive);
+end entity;
+architecture sim of verifica_sumador_restador_Nbits_overflow is
+    constant m : positive := 2**w;
+    subtype palabra is std_logic_vector(w-1 downto 0);
+    signal a, b : palabra := (others=>'0');
+    signal sel : std_logic_vector(1 downto 0) := "00";
+    signal s : std_logic_vector(w downto 0);
+    signal carry, ov : std_logic;
+    function flag(valor : boolean) return std_logic is
+    begin
+        if valor then return '1'; else return '0'; end if;
+    end function;
+begin
+    unidad: entity work.sumador_restador_Nbits_overflow generic map(w-1) port map(a,b,sel(0),s,carry,ov);
+    process
+        variable v, h : integer;
+    begin
+        for i in 0 to m-1 loop
+            for j in 0 to m-1 loop
+                a <= std_logic_vector(to_unsigned(i,w));
+                b <= std_logic_vector(to_unsigned(j,w));
+                for k in 0 to 1 loop
+                    sel <= std_logic_vector(to_unsigned(k,2));
+                    wait for 10 ns;
+                    if k=0 then
+                        v := i+j;
+                        h := to_integer(signed(a))+to_integer(signed(b));
+                    else
+                        -- En resta el bit superior representa ausencia de prestamo.
+                        v := i-j+m;
+                        h := to_integer(signed(a))-to_integer(signed(b));
+                    end if;
+                    assert unsigned(s)=v and carry=flag(v>=m) and ov=flag(h>=m/2 or h< -m/2)
+                        report "FALLO sumador_restador_Nbits_overflow bits=" & integer'image(w)
+                            & " A=" & integer'image(i) & " B=" & integer'image(j) & " sel=" & integer'image(k)
+                        severity failure;
+                end loop;
+            end loop;
+        end loop;
+        report "OK sumador_restador_Nbits_overflow bits=" & integer'image(w);
+        wait;
+    end process;
+end architecture;
+
+
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 use IEEE.NUMERIC_STD.ALL;
@@ -17,6 +69,9 @@ signal S : STD_LOGIC_VECTOR (8 downto 0);
 signal overflow_unsigned, overflow_signed : STD_LOGIC;
 
 begin
+    cuatro: entity work.verifica_sumador_restador_Nbits_overflow generic map(4);
+    ocho: entity work.verifica_sumador_restador_Nbits_overflow generic map(8);
+
 DUT: sumador_restador_Nbits_overflow
     generic map (N => 7)
     port map (A=>A, B=>B, S_R=>S_R, S=>S, overflow_unsigned=>overflow_unsigned, overflow_signed=>overflow_signed);
@@ -243,5 +298,6 @@ DUT: sumador_restador_Nbits_overflow
             report "ERROR TEST 15: signed overflow should be 0"
             severity error;
 
+        wait;
     end process;
 end Behavioral;
