@@ -33,7 +33,6 @@ run all
 | [ALU_Nbits.srcs/sources_1/new/](ALU_Nbits/ALU_Nbits.srcs/sources_1/new/) | Nueve archivos VHDL de diseño sintetizable |
 | [ALU_Nbits.srcs/sim_1/new/](ALU_Nbits/ALU_Nbits.srcs/sim_1/new/) | Once archivos de simulación, incluidos el banco conjunto y la demostración |
 | [VHDL_trainning/](VHDL_trainning/) | Ejercicios de clase en [project_01](VHDL_trainning/project_01/), [ver 3bits](VHDL_trainning/ver%203bits/) y [ver 4bits](VHDL_trainning/ver%204bits/). [sumador_restador](VHDL_trainning/sumador_restador/) conserva el proyecto anterior. |
-| [Otros/](Otros/) | Material de prácticas de dsPIC, independiente de la ALU |
 
 Las carpetas `.runs`, `.cache` y `.sim` contienen resultados generados por Vivado. Para comprobar la versión actual conviene volver a simular y sintetizar desde las fuentes.
 
