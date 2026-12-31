@@ -1,4 +1,7 @@
 # Práctica de VHDL · ALU combinacional de 4 y 8 bits
+- **Alejandro Moscat Gómez**
+- **María Muñoz Nieto**
+- **Patricia Ocaña Merino**
 
 La ALU recibe dos operandos sin signo, `A` y `B`, y un selector de 4 bits. Calcula una de 16 operaciones y entrega el resultado en `S`. El circuito funciona sin reloj. Se ha probado con **Vivado 2025.2**, el simulador **XSim** y el dispositivo Zynq-7000 `xc7z010clg400-1`. Para simular y sintetizar basta con tener instalado el soporte del dispositivo.
 
